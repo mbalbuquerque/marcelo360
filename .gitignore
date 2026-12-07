@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+.netlify/
+__pycache__/
+coverage/
+
+*.log
+*.zip
+.DS_Store
+Thumbs.db

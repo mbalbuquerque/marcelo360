@@ -1,0 +1,5 @@
+const root=document.documentElement, theme=document.querySelector('#theme'), feedback=document.querySelector('#feedback');
+function applyTheme(value){root.dataset.theme=value;theme.textContent=value==='dark'?'☀':'☾';theme.setAttribute('aria-label',value==='dark'?'Ativar tema claro':'Ativar tema escuro');}
+try{applyTheme(localStorage.getItem('marcelo360-theme')==='light'?'light':'dark')}catch{applyTheme('dark')}
+theme.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';applyTheme(next);try{localStorage.setItem('marcelo360-theme',next)}catch{}});
+document.querySelector('#share').addEventListener('click',async()=>{if(!/^https?:$/.test(location.protocol)){feedback.textContent='Publique a página para compartilhar seu endereço público.';return}try{if(navigator.share){await navigator.share({title:document.title,url:location.href});return}if(navigator.clipboard){await navigator.clipboard.writeText(location.href);feedback.textContent='Link copiado!';return}throw Error('clipboard')}catch(e){if(e.name!=='AbortError')feedback.textContent='Copie o endereço na barra do navegador para compartilhar.'}});

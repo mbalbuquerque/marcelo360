@@ -1,0 +1,19 @@
+{
+  "name": "marcelo360",
+  "version": "1.0.0",
+  "description": "P\u00e1gina pessoal est\u00e1tica, mobile-first, sem depend\u00eancias externas.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "netlify-cli": "^27.23.1"
+  }
+}
